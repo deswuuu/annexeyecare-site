@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annex Eye Care &mdash; Bloor-Yorkville, Toronto</title>
+<meta name="description" content="Annex Eye Care — trusted family optometrists in Toronto's Bloor-Yorkville neighbourhood. Comprehensive eye exams, designer eyewear, contact lenses, and more. Walk-ins welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:      #FAF8F5;
+  --cream-deep: #F3F0EB;
+  --white:      #FFFFFF;
+  --blue:       var(--brand-primary);
+  --blue-soft:  var(--brand-primary-soft);
+  --stone:      #C8C0B4;
+  --ink:        #1C1916;
+  --body-txt:   #5A534C;
+  --light-txt:  #9E9590;
+
+  --brand-primary:      #C8A96E;
+  --brand-primary-soft: #F5EFE3;
+
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Jost', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--ink); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+/* BUTTONS */
+.btn-primary { display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:13px 28px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s,transform .15s; }
+.btn-primary:hover { background:#333;transform:translateY(-1px); }
+.btn-outline-dark { display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);cursor:pointer;transition:all .2s; }
+.btn-outline-dark:hover { background:var(--ink);color:#fff; }
+.btn-outline-light { display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);cursor:pointer;transition:all .2s; }
+.btn-outline-light:hover { background:rgba(255,255,255,.1);border-color:#fff; }
+.btn-stone { display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--stone);cursor:pointer;transition:all .2s; }
+.btn-stone:hover { border-color:var(--ink); }
+.btn-cream { display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);padding:13px 28px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s; }
+.btn-cream:hover { background:#fff; }
+
+/* HEADER */
+header { position:sticky;top:0;z-index:100;background:rgba(10,10,10,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,169,110,.2); }
+.header-inner { max-width:1160px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:72px; }
+.logo-wrap { display:flex;align-items:center;gap:12px; }
+.logo-text { display:flex;flex-direction:column;line-height:1; }
+.logo-main { font-family:var(--ff-display);font-size:18px;font-weight:600;color:#fff;letter-spacing:.03em; }
+.logo-sub-text { font-family:var(--ff-body);font-size:9px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px; }
+nav { display:flex;gap:30px; }
+nav a { font-family:var(--ff-body);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .2s; }
+nav a:hover { color:#fff; }
+.header-actions { display:flex;align-items:center;gap:16px; }
+.header-phone { font-family:var(--ff-body);font-size:13px;font-weight:500;color:var(--brand-primary); }
+.hamburger { display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none; }
+.hamburger span { display:block;width:22px;height:1.5px;background:#fff;border-radius:2px; }
+
+/* HERO */
+.hero { position:relative;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center; }
+.hero-img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:0; }
+.hero-overlay {
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right,rgba(250,248,245,.94) 0%,rgba(250,248,245,.78) 36%,rgba(250,248,245,.18) 62%,rgba(250,248,245,0) 100%);
+}
+.hero-content { position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:0 32px;width:100%; }
+.hero-inner { max-width:520px; }
+.eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brand-primary);margin-bottom:18px; }
+.eyebrow::before { content:'';width:24px;height:1px;background:var(--brand-primary); }
+.hero-h1 { font-family:var(--ff-display);font-size:clamp(44px,5vw,72px);font-weight:400;color:var(--ink);line-height:1.1;letter-spacing:-.01em;margin-bottom:12px; }
+.hero-h1 em { font-style:italic;color:var(--ink); }
+.hero-divider { width:40px;height:1px;background:var(--stone);margin:22px 0; }
+.hero-sub { font-family:var(--ff-body);font-size:15px;font-weight:300;color:var(--body-txt);line-height:1.8;max-width:420px;margin-bottom:36px; }
+.hero-actions { display:flex;gap:14px;flex-wrap:wrap; }
+
+/* TRUST STRIP */
+.trust-strip { background:var(--white);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone); }
+.trust-inner { max-width:1160px;margin:0 auto;padding:0 32px;display:flex;align-items:stretch;height:68px; }
+.trust-item { display:flex;align-items:center;gap:10px;flex:1;padding:0 20px;border-right:1px solid var(--stone); }
+.trust-item:first-child { padding-left:0; }
+.trust-item:last-child { border-right:none; }
+.trust-dot { width:5px;height:5px;background:var(--brand-primary);border-radius:50%;flex-shrink:0; }
+.trust-label { font-family:var(--ff-body);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--body-txt);white-space:nowrap; }
+.trust-sub { font-family:var(--ff-body);font-size:11px;font-weight:300;color:var(--light-txt);white-space:nowrap; }
+
+/* SECTIONS */
+.section { padding:96px 0; }
+.section-title { font-family:var(--ff-display);font-size:clamp(32px,3.5vw,52px);font-weight:400;line-height:1.1;letter-spacing:-.01em;color:var(--ink); }
+.section-title em { font-style:italic; }
+.section-title.light { color:#fff; }
+.section-body { font-family:var(--ff-body);font-size:15px;font-weight:300;color:var(--body-txt);line-height:1.8;max-width:520px;margin-top:16px; }
+.section-body.light { color:rgba(255,255,255,.55); }
+.section-divider { width:40px;height:1px;background:var(--stone);margin:20px 0; }
+
+/* SERVICES */
+.services-bg { background:var(--cream); }
+.services-hd { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;gap:24px;flex-wrap:wrap; }
+.services-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--stone);border:1px solid var(--stone); }
+.service-card { background:var(--white);padding:36px 30px;transition:background .2s; }
+.service-card:hover { background:var(--cream-deep); }
+.service-card:hover .service-arrow { opacity:1;transform:translateX(0); }
+.service-icon { width:36px;height:36px;background:var(--brand-primary-soft);border-radius:50%;display:grid;place-items:center;margin-bottom:20px; }
+.service-icon svg { width:16px;height:16px;color:var(--ink); }
+.service-name { font-family:var(--ff-display);font-size:22px;font-weight:500;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em; }
+.service-desc { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.7; }
+.service-arrow { font-size:14px;color:var(--brand-primary);margin-top:16px;opacity:0;transform:translateX(-4px);transition:all .2s;display:block; }
+
+.why-bg { background:transparent; }
+.why-split { display:grid;grid-template-columns:1fr 1fr;min-height:560px; }
+.why-left { background:#0A0A0A;padding:96px 64px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden; }
+.why-left::after { content:'';position:absolute;bottom:-80px;right:-80px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(200,169,110,.1); }
+.why-label { display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:20px; }
+.why-label::before { content:'';width:24px;height:1px;background:rgba(255,255,255,.3); }
+.why-headline { font-family:var(--ff-display);font-size:clamp(36px,3.5vw,56px);font-weight:400;line-height:1.1;color:#fff;margin-bottom:24px; }
+.why-body-text { font-family:var(--ff-body);font-size:15px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:56px; }
+.why-stats { display:flex;gap:48px;flex-wrap:wrap; }
+.why-stat { display:flex;flex-direction:column;gap:6px; }
+.why-stat-num { font-family:var(--ff-display);font-size:clamp(36px,4vw,60px);font-weight:400;color:#C8A96E;line-height:1;display:flex;align-items:center;gap:6px; }
+.why-stat-label { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35); }
+.why-right { background:var(--cream-deep);padding:96px 64px;display:flex;flex-direction:column;justify-content:center; }
+.why-features { display:flex;flex-direction:column; }
+.why-feat { display:flex;gap:20px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--stone); }
+.why-feat:last-child { border-bottom:none; }
+.why-feat-num { font-family:var(--ff-display);font-size:13px;font-weight:400;color:#C8A96E;padding-top:2px;min-width:24px; }
+.why-feat-text strong { font-family:var(--ff-body);font-size:14px;font-weight:500;color:var(--ink);display:block;margin-bottom:5px;letter-spacing:.02em; }
+.why-feat-text span { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.65; }
+
+/* TEAM */
+.team-bg { background:var(--white); }
+.team-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:24px;flex-wrap:wrap; }
+.team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:24px; }
+.team-card { min-width:0; }
+.team-img-wrap {
+  overflow:hidden;border-radius:2px;background:var(--cream-deep);
+  aspect-ratio:2/3;
+  display:flex;align-items:center;justify-content:center;
+}
+.team-img-wrap img { width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s ease;filter:saturate(.9); }
+.team-card:hover .team-img-wrap img { transform:scale(1.04);filter:saturate(1); }
+.team-info { padding:18px 0 0; }
+.team-name { font-family:var(--ff-display);font-size:20px;font-weight:500;color:var(--ink);margin-bottom:3px; }
+.team-role { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-primary);margin-bottom:10px; }
+.team-bio { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.65; }
+
+.arr-btn { width:44px;height:44px;flex-shrink:0;border-radius:50%;background:var(--white);border:1px solid var(--stone);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:all .2s; }
+.arr-btn:hover { border-color:var(--brand-primary);color:var(--brand-primary); }
+.arr-btn svg { width:15px;height:15px; }
+
+/* TESTIMONIALS */
+.testimonials-bg { background:var(--cream); }
+.testimonials-inner { max-width:1160px;margin:0 auto;padding:96px 32px; }
+.testimonials-hd { margin-bottom:48px; }
+.carousel-outer { position:relative; }
+.carousel-outer::before,.carousel-outer::after {
+  content:'';position:absolute;top:0;bottom:0;width:72px;z-index:2;pointer-events:none;
+}
+.carousel-outer::before { left:0;background:linear-gradient(to right,var(--cream) 0%,transparent 100%); }
+.carousel-outer::after  { right:0;background:linear-gradient(to left, var(--cream) 0%,transparent 100%); }
+.carousel-viewport { overflow:hidden; }
+.carousel-track { display:flex;will-change:transform; }
+.review-card { flex:0 0 calc(33.333%);min-width:calc(33.333%);padding:0 12px;box-sizing:border-box; }
+.review-card-inner { background:var(--white);border:1px solid var(--stone);border-radius:2px;padding:36px 28px;height:100%;transition:border-color .2s; }
+.review-card-inner:hover { border-color:var(--brand-primary); }
+.stars { color:var(--brand-primary);font-size:13px;letter-spacing:3px;margin-bottom:20px;opacity:.9; }
+.review-text { font-family:var(--ff-display);font-size:17px;font-weight:400;color:var(--ink);line-height:1.75;margin-bottom:24px; }
+.reviewer-divider { width:28px;height:1px;background:var(--stone);margin-bottom:14px; }
+.reviewer-name { font-family:var(--ff-body);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink); }
+.reviewer-source { font-family:var(--ff-body);font-size:11px;font-weight:300;color:var(--light-txt);margin-top:3px; }
+.review-progress { height:2px;background:var(--stone);border-radius:2px;margin-top:32px;overflow:hidden; }
+.review-progress-fill { height:100%;background:var(--brand-primary);border-radius:2px;transition:width .4s cubic-bezier(.4,0,.2,1);width:20%; }
+.carousel-controls { display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px; }
+.carousel-arrows { display:flex;gap:12px; }
+.carousel-google-link { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--light-txt);display:flex;align-items:center;gap:6px;transition:color .2s; }
+.carousel-google-link:hover { color:var(--brand-primary); }
+
+/* CONTACT */
+.contact-bg { background:var(--cream-deep); }
+.contact-grid { display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start; }
+.map-embed { border-radius:2px;overflow:hidden;border:1px solid var(--stone); }
+.map-embed iframe { width:100%;height:380px;border:0;display:block; }
+.contact-block { margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--stone); }
+.contact-block.last { border-bottom:none;margin-bottom:0;padding-bottom:0; }
+.contact-lbl { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--brand-primary);margin-bottom:8px; }
+.contact-val { font-family:var(--ff-display);font-size:20px;font-weight:500;color:var(--ink);display:block;margin-bottom:4px; }
+.contact-detail { font-family:var(--ff-body);font-size:14px;font-weight:300;color:var(--body-txt);line-height:1.7; }
+.hours-row { display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--stone); }
+.hours-row:last-child { border-bottom:none; }
+.hours-day { font-family:var(--ff-body);font-size:13px;font-weight:400;color:var(--ink); }
+.hours-time { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt); }
+
+/* CTA */
+.cta-bg { background:#2D3748; }
+.cta-inner { max-width:680px;margin:0 auto;text-align:center;padding:96px 32px; }
+.cta-eyebrow { display:inline-flex;align-items:center;gap:12px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:18px; }
+.cta-eyebrow::before,.cta-eyebrow::after { content:'';width:24px;height:1px;background:rgba(255,255,255,.25); }
+.cta-inner p { font-family:var(--ff-body);font-size:15px;font-weight:300;color:rgba(255,255,255,.6);margin:18px auto 36px;max-width:460px;line-height:1.8; }
+.cta-actions { display:flex;justify-content:center;gap:14px;flex-wrap:wrap; }
+
+/* FOOTER */
+footer { background:var(--cream-deep);border-top:1px solid var(--stone);padding:56px 0 32px; }
+.footer-top { display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid var(--stone); }
+.footer-brand p { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--light-txt);line-height:1.8;max-width:260px;margin-top:14px; }
+.footer-col h4 { font-family:var(--ff-body);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--light-txt);margin-bottom:18px; }
+.footer-col ul { list-style:none;display:flex;flex-direction:column;gap:10px; }
+.footer-col ul a { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);transition:color .2s; }
+.footer-col ul a:hover { color:var(--brand-primary); }
+.footer-bottom { display:flex;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap;gap:10px; }
+.footer-bottom p { font-family:var(--ff-body);font-size:11px;color:var(--light-txt); }
+
+/* MOBILE NAV */
+.mobile-nav { position:fixed;inset:0;background:#0A0A0A;z-index:200;display:flex;flex-direction:column;padding:32px;transform:translateX(100%);transition:transform .3s ease; }
+.mobile-nav.open { transform:translateX(0); }
+.mobile-nav-close { align-self:flex-end;background:none;border:none;cursor:pointer;color:#fff;font-size:26px;line-height:1;padding:4px; }
+.mobile-nav ul { list-style:none;margin-top:48px;display:flex;flex-direction:column;gap:28px; }
+.mobile-nav ul li a { font-family:var(--ff-display);font-size:32px;font-weight:400;color:#fff; }
+.mobile-nav-cta { margin-top:auto; }
+.mobile-nav-cta .btn-primary { width:100%;justify-content:center;font-size:13px;padding:15px; }
+
+/* RESPONSIVE */
+@media (max-width:1024px) {
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .team-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-top { grid-template-columns:1fr 1fr; }
+  .footer-brand { grid-column:1/-1; }
+  .review-card { flex:0 0 50%;min-width:50%; }
+  .why-stats { gap:40px; }
+}
+@media (max-width:768px) {
+  nav,.header-phone { display:none; }
+  .hamburger { display:flex; }
+  .logo-sub-text { display:none; }
+  .logo-main { font-size:14px; }
+  .header-inner { padding:0 16px; }
+  .hero { min-height:80vh; }
+  .hero-overlay { background:linear-gradient(to bottom,rgba(250,248,245,.95) 0%,rgba(250,248,245,.82) 50%,rgba(250,248,245,.25) 100%); }
+  .hero-content { padding:0 24px; }
+  .hero-inner { max-width:100%; }
+  .trust-inner { height:auto;flex-wrap:wrap;padding:12px 24px; }
+  .trust-item { flex:1 1 48%;border-right:none;border-bottom:1px solid var(--stone);padding:10px 0; }
+  .trust-item:nth-last-child(-n+2) { border-bottom:none; }
+  .services-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr;gap:40px; }
+  .footer-top { grid-template-columns:1fr; }
+  .review-card { flex:0 0 80%;min-width:80%; }
+  .section { padding:64px 0; }
+  .testimonials-inner { padding:64px 24px; }
+  .services-hd,.team-header { flex-direction:column;align-items:flex-start; }
+  .container { padding:0 24px; }
+  .why-split { grid-template-columns:1fr; }
+  .why-left { padding:64px 24px; }
+  .why-right { padding:64px 24px; }
+  .why-stats { gap:32px; }
+}
+@media (max-width:480px) {
+  .team-grid { grid-template-columns:1fr; }
+  .trust-item { flex:1 1 100%; }
+  .hero-h1 { font-size:40px; }
+  .why-stats { flex-direction:column;gap:28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleNav()">&#x2715;</button>
+  <ul>
+    <li><a href="#services" onclick="toggleNav()">Services</a></li>
+    <li><a href="#why" onclick="toggleNav()">About</a></li>
+    <li><a href="#team" onclick="toggleNav()">Team</a></li>
+    <li><a href="#reviews" onclick="toggleNav()">Reviews</a></li>
+    <li><a href="#contact" onclick="toggleNav()">Contact</a></li>
+  </ul>
+  <div class="mobile-nav-cta">
+    <a href="tel:4169256103" class="btn-primary">Call 416-925-6103</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <!-- Annex Eyecare logo SVG — faithful white recreation for dark header -->
+      <svg width="130" height="56" viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Annex Eye Care">
+        <!-- The outer border rectangle — glasses straddle its top edge -->
+        <rect x="2" y="26" width="256" height="82" stroke="white" stroke-width="2.5" fill="none"/>
+        <!-- GLASSES — sit above/straddling top border. Wide rectangular frames -->
+        <!-- Left lens: wide rect, thick top stroke feel -->
+        <rect x="62" y="6" width="54" height="32" rx="4" stroke="white" stroke-width="3" fill="none"/>
+        <!-- Right lens -->
+        <rect x="144" y="6" width="54" height="32" rx="4" stroke="white" stroke-width="3" fill="none"/>
+        <!-- Bridge between lenses -->
+        <line x1="116" y1="19" x2="144" y2="19" stroke="white" stroke-width="3"/>
+        <!-- Left arm (temple) -->
+        <line x1="62" y1="19" x2="44" y2="19" stroke="white" stroke-width="3"/>
+        <!-- Right arm (temple) -->
+        <line x1="198" y1="19" x2="216" y2="19" stroke="white" stroke-width="3"/>
+        <!-- Small screw dots on lenses -->
+        <circle cx="73" cy="19" r="2.5" fill="white"/>
+        <circle cx="209" cy="19" r="2.5" fill="white"/>
+        <!-- Cover the top border line behind the glasses so they appear to sit over it -->
+        <rect x="44" y="24" width="172" height="6" fill="#0A0A0A"/>
+        <!-- ANNEX — bold, wide, condensed, fills the box -->
+        <text x="130" y="80" font-family="Arial Black, Arial, sans-serif" font-size="46" font-weight="900" fill="white" text-anchor="middle" letter-spacing="6">ANNEX</text>
+        <!-- EYECARE row: left dash · text · right dash -->
+        <line x1="14" y1="98" x2="60" y2="98" stroke="white" stroke-width="1.5"/>
+        <text x="130" y="102" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="white" text-anchor="middle" letter-spacing="7">EYECARE</text>
+        <line x1="200" y1="98" x2="246" y2="98" stroke="white" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#why">About</a>
+      <a href="#team">Team</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:4169256103" class="header-phone">416-925-6103</a>
+      <a href="#contact" class="btn-primary">Book Appointment</a>
+    </div>
+    <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img
+    class="hero-img"
+    src="https://lh3.googleusercontent.com/p/AF1QipMijTjeiL-UhV-QvbeXH03CIVgHpMhuRu_2WQD6=w1600-h1200-k-no"
+    alt="Annex Eye Care clinic interior — 180 Bloor Street West, Toronto"
+    width="1600" height="1200"
+  >
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-inner">
+      <div class="eyebrow">Family Optometrists &mdash; Bloor-Yorkville</div>
+      <h1 class="hero-h1">Your family's vision,<br><em>in caring hands.</em></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">Comprehensive eye care for every age — from kids' first exams to ongoing ocular health management. Walk-ins welcome at our Bloor Street location.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book an Appointment</a>
+        <a href="tel:4169256103" class="btn-outline-dark">Call 416-925-6103</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">4.9 Stars on Google</div><div class="trust-sub">200+ patient reviews</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">Serving Toronto Since 2001</div><div class="trust-sub">Bloor-Yorkville neighbourhood</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">Walk-ins Welcome</div><div class="trust-sub">No referral required</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">Insurance Accepted</div><div class="trust-sub">Most major plans</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">4 Licensed Optometrists</div><div class="trust-sub">Paediatric to geriatric care</div></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="container">
+    <div class="services-hd">
+      <div>
+        <div class="eyebrow">What We Offer</div>
+        <h2 class="section-title">Eye care services<br><em>for every stage of life</em></h2>
+      </div>
+      <a href="https://www.annexeyecare.ca/contact-us/appointment-request-form/" target="_blank" rel="noopener" class="btn-stone">Book a Consultation</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="service-name">Comprehensive Eye Exams</div>
+        <div class="service-desc">Complete exams for children and adults — covering prescription updates, ocular health screening, and early detection of glaucoma, cataracts, and macular degeneration.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="9" width="20" height="6" rx="3"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg></div>
+        <div class="service-name">Designer Eyeglasses</div>
+        <div class="service-desc">One of the Annex's most extensive frame collections, spanning classic and contemporary styles. Our team will help you find eyewear that fits your face and your life.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <div class="service-name">Contact Lens Exams & Fitting</div>
+        <div class="service-desc">Fittings for daily, monthly, toric, and specialty lenses including orthokeratology (Ortho-K) for overnight vision correction. Online ordering available for refills.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div class="service-name">Eye Disease Management</div>
+        <div class="service-desc">Diagnosis and ongoing management of conditions including glaucoma, dry eye syndrome, diabetic retinopathy, and age-related macular degeneration.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></div>
+        <div class="service-name">Paediatric Eye Care</div>
+        <div class="service-desc">Gentle, thorough vision exams designed for infants, toddlers, and school-age children. Early detection of amblyopia, strabismus, and developmental vision issues.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="service-name">Laser Surgery Co-Management</div>
+        <div class="service-desc">Pre- and post-operative care for LASIK, PRK, ICL, and refractive lensectomy patients, coordinated with Toronto's leading eye surgeons.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US — two-column split -->
+<section class="why-bg" id="why">
+  <div class="why-split">
+
+    <!-- LEFT: dark panel with headline + stats -->
+    <div class="why-left">
+      <div class="why-label">Why Choose Us</div>
+      <h2 class="why-headline">A practice built<br>on trust</h2>
+      <p class="why-body-text">At Annex Eye Care, we take the time to truly know our patients. You'll always see a doctor — not just a technician — and we'll always remember your name.</p>
+      <div class="why-stats">
+        <div class="why-stat">
+          <div class="why-stat-num">20+</div>
+          <div class="why-stat-label">Years in Toronto</div>
+        </div>
+        <div class="why-stat">
+          <div class="why-stat-num">4</div>
+          <div class="why-stat-label">Expert Doctors</div>
+        </div>
+        <div class="why-stat">
+          <div class="why-stat-num" style="display:flex;align-items:center;gap:10px;">4.9 <span style="font-size:28px;line-height:1;position:relative;top:3px;">&#9733;</span></div>
+          <div class="why-stat-label">Google Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: cream panel with numbered features -->
+    <div class="why-right">
+      <div class="why-features">
+        <div class="why-feat">
+          <div class="why-feat-num">01</div>
+          <div class="why-feat-text"><strong>Personalized Care</strong><span>We tailor every exam and treatment plan to you — your age, lifestyle, and long-term eye health goals.</span></div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-num">02</div>
+          <div class="why-feat-text"><strong>Latest Technology</strong><span>Retinal photography, digital refraction, and advanced diagnostics to catch problems before symptoms appear.</span></div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-num">03</div>
+          <div class="why-feat-text"><strong>Insurance Accepted</strong><span>We work with most major insurance plans. Our team will help you understand and maximize your coverage.</span></div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-num">04</div>
+          <div class="why-feat-text"><strong>Walk-ins Welcome</strong><span>Convenient Bloor Street location with flexible hours to fit every family's schedule.</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section team-bg" id="team">
+  <div class="container">
+    <div class="team-header">
+      <div>
+        <div class="eyebrow">Our Optometrists</div>
+        <h2 class="section-title">Meet your<br><em>eye care team</em></h2>
+      </div>
+    </div>
+
+    <div class="team-grid">
+
+      <!-- Dr. Andrew Leung — no dedicated photo on site; placeholder used -->
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--cream-deep);">
+            <svg width="52" height="52" fill="none" viewBox="0 0 24 24" stroke="#C8C0B4" stroke-width="0.9">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span style="font-family:var(--ff-body);font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#C8C0B4">Photo coming soon</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Dr. Andrew Leung</div>
+          <div class="team-role">OD, BSc &mdash; Founder</div>
+          <div class="team-bio">A University of Waterloo School of Optometry graduate, Dr. Leung has practised in the Bloor-Yorkville area since 2001. Board certified in Canada and the US, he brings expertise in paediatrics, contact lenses, binocular vision, and surgical co-management for LASIK and ICL. He has been featured in Maclean's Magazine and on CityTV for his work in ocular health.</div>
+        </div>
+      </div>
+
+      <!-- Dr. Joanna Lai — no dedicated photo on site; placeholder used -->
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--cream-deep);">
+            <svg width="52" height="52" fill="none" viewBox="0 0 24 24" stroke="#C8C0B4" stroke-width="0.9">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span style="font-family:var(--ff-body);font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#C8C0B4">Photo coming soon</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Dr. Joanna Lai</div>
+          <div class="team-role">OD &mdash; Optometrist</div>
+          <div class="team-bio">A Dean's Honours graduate from the University of Waterloo, Dr. Lai honed her skills in post-cataract surgery follow-ups and advanced glaucoma research at Toronto Western Hospital. She brings particular depth in corneal disease, ocular emergency management, and binocular vision training to the Annex Eye Care team.</div>
+        </div>
+      </div>
+
+      <!-- Dr. Matt Maruno — no dedicated photo on site; placeholder used -->
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--cream-deep);">
+            <svg width="52" height="52" fill="none" viewBox="0 0 24 24" stroke="#C8C0B4" stroke-width="0.9">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span style="font-family:var(--ff-body);font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#C8C0B4">Photo coming soon</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Dr. Matt Maruno</div>
+          <div class="team-role">OD &mdash; Optometrist</div>
+          <div class="team-bio">Praised by patients for being thorough, thoughtful, and genuinely caring, Dr. Maruno delivers comprehensive primary eye care with a calm, attentive approach. His clinical interests span ocular disease management, contact lens fittings, and routine exams for patients of all ages across the Bloor-Yorkville community.</div>
+        </div>
+      </div>
+
+      <!-- Dr. Catherine Le — photo found on site -->
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <img src="https://da4e1j5r7gw87.cloudfront.net/wp-content/uploads/sites/2965/2025/08/catherine_GSP_UID_9f9bc6e8-c211-4634-9bf9-f8c65352b6e5-683x1024.jpg" alt="Dr. Catherine Le" loading="lazy">
+        </div>
+        <div class="team-info">
+          <div class="team-name">Dr. Catherine Le</div>
+          <div class="team-role">OD &mdash; Optometrist</div>
+          <div class="team-bio">Dr. Le brings a warm, detail-oriented approach to family eye care. She holds expertise in comprehensive eye exams, contact lens fittings, and the management of ocular conditions across all age groups — with a focus on making every patient feel genuinely seen and heard.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg" id="reviews">
+  <div class="testimonials-inner">
+    <div class="testimonials-hd">
+      <div class="eyebrow">Patient Stories</div>
+      <h2 class="section-title">What our patients say</h2>
+    </div>
+
+    <div class="carousel-outer">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">I had a wonderful visit with Dr. Leung today. His support staff were all very delightful and pleasant to deal with. They processed my preliminary eye examination and vision tests with ease and efficiency. I will definitely recommend Dr. Leung to my family and friends who require excellent vision care.</p><div class="reviewer-divider"></div><div class="reviewer-name">Sonia S.</div><div class="reviewer-source">Google Review</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">I have always had a pleasant experience at Dr. Leung's office. He is so pleasant and friendly and makes an effort to remember his patients along with details about their lives. He is professional and courteous with his communication. The staff at the front desk are also very friendly.</p><div class="reviewer-divider"></div><div class="reviewer-name">Madyson V.</div><div class="reviewer-source">Google Review</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Another fantastic appointment with Dr. Maruno! He is thorough, thoughtful, and thrifty with the time. Highly recommended — caring and knowledgeable professionals who use the latest technology.</p><div class="reviewer-divider"></div><div class="reviewer-name">Paul D.</div><div class="reviewer-source">Google Review</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Super friendly staff, very easy to make appointments. The pictures they take of your eyeballs are super rad. I've been coming here for years and have always had a great experience. Would highly recommend this practice.</p><div class="reviewer-divider"></div><div class="reviewer-name">John M.</div><div class="reviewer-source">Google Review</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Excellent medical service. Dr. Leung is extremely knowledgeable and thorough. He caught an issue other optometrists had missed for years. The whole team is warm and professional — I wouldn't trust my eyes to anyone else in the city.</p><div class="reviewer-divider"></div><div class="reviewer-name">Elita S.</div><div class="reviewer-source">Google Review</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-progress">
+      <div class="review-progress-fill" id="reviewProgress"></div>
+    </div>
+
+    <div class="carousel-controls">
+      <div class="carousel-arrows">
+        <button class="arr-btn" id="carouselPrev" aria-label="Previous review"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="arr-btn" id="carouselNext" aria-label="Next review"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <a href="https://maps.app.goo.gl/GQ7qEKXwx5tdNc1G9" target="_blank" rel="noopener" class="carousel-google-link">View all reviews on Google Maps &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Visit Us</div>
+        <h2 class="section-title">Find us on<br><em>Bloor Street</em></h2>
+        <div class="section-divider"></div>
+        <div class="contact-block">
+          <div class="contact-lbl">Address</div>
+          <span class="contact-val">180 Bloor Street West</span>
+          <div class="contact-detail">Unit 603, Toronto, ON M5S 2V8</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-lbl">Phone</div>
+          <a href="tel:4169256103" class="contact-val" style="color:var(--brand-primary);">416-925-6103</a>
+        </div>
+        <div class="contact-block last">
+          <div class="contact-lbl">Office Hours</div>
+          <div style="margin-top:8px;">
+            <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">By appointment</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">By appointment</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Closed</span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+          <a href="https://www.annexeyecare.ca/contact-us/appointment-request-form/" target="_blank" rel="noopener" class="btn-primary">Request Appointment</a>
+          <a href="tel:4169256103" class="btn-stone">Call Now</a>
+        </div>
+      </div>
+      <div>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.0254566246517!2d-79.39718768451856!3d43.66885797912103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34bd00cf8e5f%3A0x6b8bf5fb97381d8e!2sANNEX%20EYECARE%20Dr.%20Andrew%20Leung%20and%20Associates%20Optometrists!5e0!3m2!1sen!2sca!4v1710000000000!5m2!1sen!2sca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Annex Eye Care — 180 Bloor Street West, Toronto" allowfullscreen></iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/GQ7qEKXwx5tdNc1G9" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--light-txt);transition:color .2s;" onmouseover="this.style.color='#C8A96E'" onmouseout="this.style.color='var(--light-txt)'">Open in Google Maps &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-bg" style="background:#0A0A0A;">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Ready to Book?</div>
+    <h2 class="section-title light">Your next eye exam<br><em>is one call away</em></h2>
+    <p>New patients are always welcome. Walk-ins accepted — or book ahead to secure your preferred time. Same-week appointments often available.</p>
+    <div class="cta-actions">
+      <a href="https://www.annexeyecare.ca/contact-us/appointment-request-form/" target="_blank" rel="noopener" class="btn-cream">Book Online</a>
+      <a href="tel:4169256103" class="btn-outline-light">Call 416-925-6103</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <svg width="110" height="48" viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Annex Eye Care">
+            <rect x="2" y="26" width="256" height="82" stroke="#1C1916" stroke-width="2.5" fill="none"/>
+            <rect x="62" y="6" width="54" height="32" rx="4" stroke="#1C1916" stroke-width="3" fill="none"/>
+            <rect x="144" y="6" width="54" height="32" rx="4" stroke="#1C1916" stroke-width="3" fill="none"/>
+            <line x1="116" y1="19" x2="144" y2="19" stroke="#1C1916" stroke-width="3"/>
+            <line x1="62" y1="19" x2="44" y2="19" stroke="#1C1916" stroke-width="3"/>
+            <line x1="198" y1="19" x2="216" y2="19" stroke="#1C1916" stroke-width="3"/>
+            <circle cx="73" cy="19" r="2.5" fill="#1C1916"/>
+            <circle cx="209" cy="19" r="2.5" fill="#1C1916"/>
+            <rect x="44" y="24" width="172" height="6" fill="#F3F0EB"/>
+            <text x="130" y="80" font-family="Arial Black, Arial, sans-serif" font-size="46" font-weight="900" fill="#1C1916" text-anchor="middle" letter-spacing="6">ANNEX</text>
+            <line x1="14" y1="98" x2="60" y2="98" stroke="#1C1916" stroke-width="1.5"/>
+            <text x="130" y="102" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#1C1916" text-anchor="middle" letter-spacing="7">EYECARE</text>
+            <line x1="200" y1="98" x2="246" y2="98" stroke="#1C1916" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <p>Trusted family optometrists serving Toronto's Bloor-Yorkville neighbourhood since 2001. Comprehensive eye care for every age.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="https://www.annexeyecare.ca/eye-care-services/eye-exams/" target="_blank" rel="noopener">Eye Exams</a></li>
+          <li><a href="https://www.annexeyecare.ca/eyeglasses-contacts/eyeglasses/" target="_blank" rel="noopener">Eyeglasses</a></li>
+          <li><a href="https://www.annexeyecare.ca/eyeglasses-contacts/contact-lenses/" target="_blank" rel="noopener">Contact Lenses</a></li>
+          <li><a href="https://www.annexeyecare.ca/eye-care-services/" target="_blank" rel="noopener">All Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinic</h4>
+        <ul>
+          <li><a href="https://www.annexeyecare.ca/our-eye-doctors/" target="_blank" rel="noopener">Our Doctors</a></li>
+          <li><a href="https://www.annexeyecare.ca/hours-location/" target="_blank" rel="noopener">Hours &amp; Location</a></li>
+          <li><a href="https://www.annexeyecare.ca/insurance/" target="_blank" rel="noopener">Insurance</a></li>
+          <li><a href="https://www.annexeyecare.ca/contact-us/appointment-request-form/" target="_blank" rel="noopener">Book Appointment</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Annex Eye Care &bull; 180 Bloor Street West, Unit 603, Toronto, ON M5S 2V8 &bull; 416-925-6103</p>
+      <p style="color:#C8A96E;font-size:11px;letter-spacing:.05em;">Demo site by Ampersand Forever</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── MOBILE NAV ── */
+  function toggleNav() {
+    var nav = document.getElementById('mobileNav');
+    nav.classList.toggle('open');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  }
+
+  /* ── REVIEWS CAROUSEL ── */
+  (function() {
+    var track    = document.getElementById('carouselTrack');
+    var prevBtn  = document.getElementById('carouselPrev');
+    var nextBtn  = document.getElementById('carouselNext');
+    var progress = document.getElementById('reviewProgress');
+    var REAL     = 5;
+    var busy     = false;
+    var realIdx  = 0;
+
+    function spv() { return window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3; }
+    function cw()  { var c = track.querySelector('.review-card'); return c ? c.offsetWidth : 0; }
+
+    function setBar(idx) {
+      progress.style.width = ((idx + 1) / REAL * 100) + '%';
+    }
+    function setPos(idx, animate) {
+      track.style.transition = animate ? 'transform .5s cubic-bezier(.4,0,.2,1)' : 'none';
+      track.style.transform  = 'translateX(-' + (idx * cw()) + 'px)';
+    }
+
+    var ci = 0;
+
+    function init() {
+      track.querySelectorAll('.clone').forEach(function(c) { c.parentNode.removeChild(c); });
+      var s    = spv();
+      var orig = track.querySelectorAll('.review-card:not(.clone)');
+      for (var i = REAL - 1; i >= REAL - s; i--) {
+        var cl = orig[i].cloneNode(true); cl.classList.add('clone');
+        track.insertBefore(cl, track.firstChild);
+      }
+      for (var j = 0; j < s; j++) {
+        var cl2 = orig[j].cloneNode(true); cl2.classList.add('clone');
+        track.appendChild(cl2);
+      }
+      ci = s; realIdx = 0;
+      setPos(ci, false);
+      setBar(0);
+    }
+
+    function step(dir) {
+      if (busy) return;
+      busy = true;
+      var s = spv();
+      ci += dir;
+      realIdx = ((realIdx + dir) % REAL + REAL) % REAL;
+      setPos(ci, true);
+      setBar(realIdx);
+      track.addEventListener('transitionend', function h() {
+        track.removeEventListener('transitionend', h);
+        busy = false;
+        if (ci >= REAL + s) { ci = s;            setPos(ci, false); }
+        if (ci <  s)        { ci = REAL + s - 1; setPos(ci, false); }
+      });
+    }
+
+    prevBtn.onclick = function() { step(-1); };
+    nextBtn.onclick = function() { step(1); };
+
+    /* Touch swipe — 40px threshold */
+    var tsX = null;
+    track.addEventListener('touchstart', function(e) { tsX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   function(e) {
+      if (tsX === null) return;
+      var dx = e.changedTouches[0].clientX - tsX;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      tsX = null;
+    }, { passive: true });
+
+    var rt;
+    window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(init, 120); });
+    init();
+  })();
+</script>
+</body>
+</html>
